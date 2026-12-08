@@ -1,0 +1,31 @@
+// Make One en Cloudflare Workers.
+// Las llaves NO van aquí: se cargan como secretos del Worker. Las NEXT_PUBLIC_* van como variables de compilación.
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	// cloudflare/entrada.mjs = .open-next/worker.js (OpenNext) + el consumidor de la cola de trabajos.
+	"main": "cloudflare/entrada.mjs",
+	"name": "make-one",
+	"compatibility_date": "2026-10-23",
+	"compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+	"assets": {
+		"directory": ".open-next/assets",
+		"binding": "ASSETS"
+	},
+	"services": [
+		{ "binding": "WORKER_SELF_REFERENCE", "service": "make-one" },
+		// Carga de zonas nuevas de Overture: DuckDB en el contenedor make-one-zonas (cloudflare/zonas/).
+		{ "binding": "ZONAS", "service": "make-one-zonas" }
+	],
+	// Análisis y análisis SEO: en Workers after() (waitUntil) se corta a los ~30 s; van a esta cola, cuyo consumidor
+	// dura hasta 15 min y los corre en /api/interno/trabajo (cloudflare/cola.mjs). Uno a la vez por mensaje, hasta 5 a la par.
+	"queues": {
+		"producers": [{ "binding": "COLA_TRABAJOS", "queue": "make-one-trabajos" }],
+		"consumers": [{ "queue": "make-one-trabajos", "max_batch_size": 1, "max_batch_timeout": 1, "max_retries": 1, "max_concurrency": 5 }]
+	},
+	// La app está cerrada: sin direcciones públicas *.workers.dev ni vistas previas abiertas.
+	"workers_dev": false,
+	"preview_urls": false,
+	"observability": { "enabled": true },
+	// Dirección pública de la app, SIN diagonal al final: la misma que src/config/marca.ts → urlApp.
+	"vars": { "URL_APP": "https://diagnostico.tu-dominio.com" }
+}

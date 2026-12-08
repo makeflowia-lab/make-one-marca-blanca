@@ -1,0 +1,2 @@
+ALTER TABLE "make_one"."diagnoses" ADD COLUMN "origin_diagnosis_id" uuid;--> statement-breakpoint
+ALTER TABLE "make_one"."diagnoses" ADD CONSTRAINT "diagnoses_origin_diagnosis_id_diagnoses_id_fk" FOREIGN KEY ("origin_diagnosis_id") REFERENCES "make_one"."diagnoses"("id") ON DELETE set null ON UPDATE no action;

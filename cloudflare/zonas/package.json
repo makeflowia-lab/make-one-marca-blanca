@@ -1,0 +1,8 @@
+{
+  "name": "make-one-zonas",
+  "private": true,
+  "description": "Carga de zonas de Overture para Make One en un contenedor de Cloudflare",
+  "scripts": { "deploy": "wrangler deploy" },
+  "dependencies": { "@cloudflare/containers": "0.3.7" },
+  "devDependencies": { "wrangler": "4.156.0" }
+}

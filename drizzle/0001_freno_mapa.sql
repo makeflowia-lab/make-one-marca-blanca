@@ -1,0 +1,1 @@
+ALTER TABLE "make_one"."organizations" ADD COLUMN "map_tile_budget" integer DEFAULT 700000 NOT NULL;

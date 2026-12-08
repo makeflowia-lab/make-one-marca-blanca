@@ -1,0 +1,44 @@
+/* Piezas del informe que el prototipo no tenía (su captura era una ilustración). Mismos tokens. */
+body { margin: 0; background: #f4f5f4; }
+.informe { min-height: 100dvh; }
+.informe .shot { display: block; width: 100%; max-width: 260px; border: 1px solid var(--line); background: #fff; }
+.informe .imprimir-solo { display: none; }
+@media print {
+  .informe .no-imprimir { display: none !important; }
+}
+
+/* Mapa de ubicación antes del índice (pedido del dueño, 4-oct-2026): teselas de CARTO, anillo del radio,
+   el negocio en verde petróleo y su grupo con su letra. En pantallas angostas solo quedan las letras y la
+   leyenda de abajo. */
+.informe .mapa-informe { margin: 32px 0 0; display: grid; gap: 10px; }
+.informe .mapa-informe__lienzo { position: relative; width: 100%; overflow: hidden; border: 1px solid var(--line); background: #e8ebe9; }
+.informe .mapa-informe__tesela { position: absolute; display: block; max-width: none; }
+.informe .mapa-informe__radio { position: absolute; inset: 0; width: 100%; height: 100%; }
+.informe .mapa-informe__radio circle { fill: var(--accent); fill-opacity: 0.06; stroke: var(--accent); stroke-width: 1.6; stroke-dasharray: 6 5; vector-effect: non-scaling-stroke; }
+.informe .mapa-informe__pin { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--ink); color: #fff; font-family: var(--font-heading); font-weight: 600; font-size: 12px; line-height: 1; }
+.informe .mapa-informe__pin--mapa { position: absolute; transform: translate(-50%, -50%); box-shadow: 0 0 0 2px #fff; z-index: 2; }
+.informe .mapa-informe__pin--mio { width: 16px; height: 16px; margin: 0 3px; background: var(--accent); box-shadow: 0 0 0 3px #fff, 0 0 0 4px var(--accent); }
+.informe .mapa-informe__rotulo { position: absolute; display: grid; padding: 5px 9px; background: rgba(255, 255, 255, 0.95); border: 1px solid var(--line); white-space: nowrap; font-family: var(--font-heading); line-height: 16px; z-index: 1; }
+.informe .mapa-informe__rotulo b { font-weight: 600; font-size: 13px; color: var(--ink); }
+.informe .mapa-informe__rotulo small { font-family: var(--font-mono); font-size: 11.5px; color: var(--ink-3); }
+.informe .mapa-informe__rotulo--mio { border-color: var(--accent); box-shadow: inset 3px 0 0 var(--accent); }
+.informe .mapa-informe__rotulo--impresion { display: none; }
+.informe .mapa-informe__atribucion { position: absolute; right: 0; bottom: 0; padding: 2px 6px; background: rgba(255, 255, 255, 0.85); font-size: 11px; color: var(--ink-2); }
+.informe .mapa-informe figcaption { display: grid; gap: 8px; font-size: 14px; color: var(--ink-2); }
+.informe .mapa-informe__leyenda { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 20px; }
+.informe .mapa-informe__leyenda li { display: flex; align-items: center; gap: 8px; color: var(--ink); }
+@media (max-width: 719px) {
+  .informe .mapa-informe__rotulo { display: none; }
+}
+@media print {
+  /* El fondo gris de la pantalla no se imprime: si no, la última hoja termina con un recuadro gris. */
+  body { background: #ffffff; }
+  .informe .mapa-informe { break-inside: avoid; }
+  .informe .mapa-informe__rotulo--pantalla { display: none; }
+  .informe .mapa-informe__rotulo--impresion { display: grid; padding: 3px 7px; line-height: 13px; }
+  .informe .mapa-informe__rotulo--impresion b { font-size: 11px; }
+  .informe .mapa-informe__rotulo--impresion small { font-size: 10px; }
+  .informe .mapa-informe__pin--mapa { width: 18px; height: 18px; font-size: 10.5px; }
+  .informe .mapa-informe__pin--mapa.mapa-informe__pin--mio { width: 13px; height: 13px; }
+  .informe .mapa-informe__tesela, .informe .mapa-informe__pin { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}

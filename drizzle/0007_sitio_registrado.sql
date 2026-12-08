@@ -1,0 +1,1 @@
+ALTER TABLE "make_one"."businesses" ADD COLUMN "website_registrado" text;

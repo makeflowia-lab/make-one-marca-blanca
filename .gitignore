@@ -1,0 +1,28 @@
+# dependencias
+node_modules/
+
+# next
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+
+# secretos: nunca al repo
+.env*
+!.env.example
+
+# vercel
+.vercel/
+
+# sistema
+.DS_Store
+Thumbs.db
+*.log
+
+# generado al instalar (scripts/copiar-maplibre.mjs)
+/public/maplibre/
+
+# Cloudflare (OpenNext / wrangler)
+.open-next/
+.wrangler/
+.dev.vars*

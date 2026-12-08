@@ -1,0 +1,30 @@
+// make-one-zonas: carga de zonas nuevas de Overture para Make One (DuckDB en un contenedor de Cloudflare).
+// Publicar: desde esta carpeta, `npm ci` y `npx wrangler deploy` (antes que make-one, que lo enlaza como ZONAS).
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "make-one-zonas",
+	"main": "worker.js",
+	"compatibility_date": "2026-10-23",
+	"workers_dev": false,
+	"preview_urls": false,
+	"observability": { "enabled": true },
+	// servidor.mjs viaja como texto (es el programa del contenedor, no código del Worker).
+	"rules": [{ "type": "Text", "globs": ["**/servidor.mjs"], "fallthrough": false }],
+	"containers": [
+		{
+			"class_name": "CargadorZonas",
+			"image": "docker.io/library/node:22.20.0-bookworm-slim",
+			// Imagen oficial de Node con versión fija. 1 vCPU y 6 GiB: DuckDB lee de S3 solo los grupos de filas de la caja.
+			// Al cambiar el programa del contenedor, publicar con --containers-rollout=immediate.
+			"instance_type": "standard-2",
+			"max_instances": 1
+		}
+	],
+	"durable_objects": {
+		"bindings": [{ "class_name": "CargadorZonas", "name": "CARGADOR" }],
+		// Al publicar, el objeto toma el código nuevo de inmediato (si no, tarda en cambiar y enciende el contenedor
+		// con el programa anterior).
+		"code_update_strategy": { "mode": "immediate" }
+	},
+	"migrations": [{ "tag": "v1", "new_sqlite_classes": ["CargadorZonas"] }]
+}

@@ -1,0 +1,5 @@
+# Archivos del diseño aprobado: se guardan byte por byte (sin conversión de fin de línea) para que
+# sus huellas sha256 no cambien al clonar en otra máquina.
+docs/prototipo/** -text
+docs/Diagnostico-Captacion-Digital.* -text
+docs/diseno-aprobado.sha256 -text

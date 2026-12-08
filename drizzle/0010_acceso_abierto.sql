@@ -1,0 +1,1 @@
+ALTER TABLE "make_one"."memberships" ADD COLUMN "open_access" boolean DEFAULT false NOT NULL;

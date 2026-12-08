@@ -1,0 +1,1 @@
+ALTER TABLE "make_one"."open_places" ADD COLUMN "address" text;
